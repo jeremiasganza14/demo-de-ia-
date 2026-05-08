@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo Turnos Clínicos IA | Split Screen</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- MODAL DE BIENVENIDA -->
+    <div id="welcomeModal" class="modal-overlay">
+        <div class="modal-content">
+            <h2>👋 ¡Bienvenido a la Demo Médica!</h2>
+            <p>Este es un Simulador de Inteligencia Artificial para Clínicas.</p>
+            <p><strong>Para probarlo, podés:</strong></p>
+            <ul>
+                <li>Preguntar precios de Botox, Ácido Hialurónico o Depilación Láser.</li>
+                <li>Pedir un turno (el bot te dará opciones de horarios disponibles).</li>
+                <li>Dar tus datos (Nombre y DNI) para confirmar el turno.</li>
+            </ul>
+            <p style="background-color: #f0fdf4; padding: 10px; border-left: 4px solid #16a34a; border-radius: 4px; font-size: 13px;">💡 <strong>Aclaración:</strong> Esto es solo una Demo. Todo el sistema es 100% personalizable. Podemos cambiar las respuestas, los tratamientos, o adaptarlo completamente a otra industria (Odontología, Inmobiliarias, Automotores, etc).</p>
+            <p><em>Al finalizar, la tabla de "Agenda de Turnos" se actualizará mágicamente sola en vivo.</em></p>
+            <button id="startDemoBtn" class="start-btn">¡Entendido, arrancar demo!</button>
+        </div>
+    </div>
+
+    <div class="dashboard-layout">
+        
+        <!-- PANEL IZQUIERDO: CELULAR (WhatsApp) -->
+        <div class="left-panel">
+            <div class="phone-mockup">
+                <div class="phone-notch"></div>
+                <div class="wa-header">
+                    <div class="wa-avatar" style="background-color: #dcf8c6; color: #075e54;">DM</div>
+                    <div class="wa-info">
+                        <h2>Dra. Martina</h2>
+                        <p>Clínica Estética y Láser</p>
+                    </div>
+                </div>
+                
+                <div class="wa-chat-bg">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message bot-message">
+                            ¡Hola! Somos la Clínica Estética Dra. Martina ✨. ¿En qué podemos ayudarte hoy?
+                        </div>
+                    </div>
+                </div>
+
+                <form class="wa-input-area" id="chatForm">
+                    <button type="button" class="wa-icon">😊</button>
+                    <input type="text" id="userInput" placeholder="Mensaje" autocomplete="off" required>
+                    <button type="submit" id="sendBtn" class="wa-send-btn">➤</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- PANEL DERECHO: DASHBOARD (Backend/Agencia) -->
+        <div class="right-panel">
+            <div class="panel-header">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <h1>Recepcionista Virtual Autónoma</h1>
+                    <button id="resetDemoBtn" style="background-color: #ef4444; color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: bold;">Limpiar Demo</button>
+                </div>
+                <p>A la izquierda: la experiencia de tus pacientes en WhatsApp. A la derecha: cómo nuestra IA agenda los turnos automáticamente en tu calendario.</p>
+            </div>
+            
+            <div class="matrix-terminal">
+                <div class="terminal-header">
+                    <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                    <span class="title">terminal - Receptionist Brain</span>
+                </div>
+                <div class="terminal-body" id="terminalLogs">
+                    <p style="color: #60a5fa;">> Sistema conectado a WhatsApp Business.</p>
+                    <p>> Memoria cargada. Esperando consultas médicas...</p>
+                </div>
+            </div>
+
+            <div class="excel-view">
+                <div class="excel-header" style="background-color: #107c41;">
+                    <span class="excel-icon">📅</span> agenda_turnos.csv (Sincronización en vivo)
+                </div>
+                <table class="excel-table">
+                    <thead>
+                        <tr>
+                            <th>Paciente</th>
+                            <th>DNI</th>
+                            <th>Tratamiento</th>
+                            <th>Horario Asignado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leadsTableBody">
+                        <tr><td colspan="4" style="text-align: center; color: #888;">Agenda libre. Esperando nuevos turnos...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
